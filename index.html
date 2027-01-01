@@ -96,7 +96,7 @@
       position: relative;
       z-index: 2;
       width: 100vw;
-      height: calc(100vh - 54px);
+      height: calc(100vh - 57px);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -107,7 +107,7 @@
 
     .slide {
       position: absolute;
-      width: 90%;
+      width: 92%;
       max-width: 1550px;
       opacity: 0;
       filter: blur(32px);
@@ -148,22 +148,25 @@
     .slide.active .stagger.d3 { transition-delay: 0.8s; }
     .slide.active .stagger.d4 { transition-delay: 1.1s; }
 
-    /* ================= LOGO STYLING ================= */
+    /* ================= LOGO STYLING (NO BG BOX) ================= */
     .school-logo-row {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 36px;
-      margin-bottom: 24px;
+      gap: 44px;
+      margin-bottom: 28px;
+      background: transparent;
     }
 
     .school-logo {
-      max-width: 210px;
-      max-height: 210px;
+      max-width: 215px;
+      max-height: 215px;
       width: auto;
       height: auto;
       object-fit: contain;
-      filter: drop-shadow(0 0 24px rgba(229, 193, 88, 0.45));
+      background: transparent;
+      mix-blend-mode: screen;
+      filter: contrast(1.18) brightness(1.06) drop-shadow(0 0 22px rgba(229, 193, 88, 0.45));
     }
 
     .school-tags {
@@ -195,12 +198,12 @@
       justify-content: center;
       align-items: center;
       gap: 36px;
-      margin-bottom: 18px;
+      margin-top: 22px;
     }
 
     .user-logo {
-      max-width: 220px;
-      max-height: 220px;
+      max-width: 240px;
+      max-height: 240px;
       width: auto;
       height: auto;
       object-fit: contain;
@@ -210,11 +213,11 @@
     }
 
     .slide.active .user-logo.left-logo {
-      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.45s;
     }
 
     .slide.active .user-logo.main-logo {
-      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.45s;
+      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s;
     }
 
     @keyframes revealSmokeLogo {
@@ -367,36 +370,20 @@
     .moxxyy-sub {
       position: relative;
       z-index: 2;
-      font-size: clamp(1.3rem, 2.8vw, 2.4rem);
-      font-weight: 700;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.8rem, 3.8vw, 3.2rem);
+      font-weight: 800;
       letter-spacing: 10px;
       color: #e5c158;
       text-transform: uppercase;
-      margin-bottom: 10px;
+      text-shadow: 0 0 24px rgba(229, 193, 88, 0.5);
+      margin-bottom: 12px;
       opacity: 0;
       filter: blur(18px);
     }
 
-    .moxxyy-title {
-      position: relative;
-      z-index: 2;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(4rem, 9.5vw, 8.5rem);
-      font-weight: 800;
-      letter-spacing: 12px;
-      color: #ffffff;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.9), 0 0 70px rgba(179, 0, 255, 0.75);
-      opacity: 0;
-      filter: blur(26px);
-      transform: translateY(35px) scale(0.9);
-    }
-
     .slide.active .moxxyy-sub {
-      animation: revealSmoke 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.6s;
-    }
-
-    .slide.active .moxxyy-title {
-      animation: revealSmoke 2.9s cubic-bezier(0.16, 1, 0.3, 1) forwards 1.1s;
+      animation: revealSmoke 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.25s;
     }
 
     @keyframes revealSmoke {
@@ -486,8 +473,14 @@
 
   <div class="stage">
 
-    <!-- Slide 1 (Smangi kiri, Logo tengah, Spensangi kanan) -->
-    <div class="slide" data-duration="6500" data-speech="Welcome Smangi and Spensangi Students">
+    <!-- Slide 1 (DEPAN: JAM, HARI, TANGGAL - JEDA 2 MENIT - TANPA SUARA) -->
+    <div class="slide" data-duration="120000" data-sound="none">
+      <div class="clock-time" id="liveTime">00:00:00</div>
+      <div class="clock-date" id="liveDate">Memuat tanggal...</div>
+    </div>
+
+    <!-- Slide 2 (Smangi kiri, Logo tengah, Spensangi kanan - tanpa latar kotak) -->
+    <div class="slide" data-duration="6500" data-sound="chime">
       <div class="school-logo-row stagger d1">
         <img src="https://i.ibb.co.com/VWzxX0Sw/28119031-Whats-App-Image-2024-05-27-at-1-33-54-PM-removebg-preview-1-600x756.png" alt="Logo Smangi" class="school-logo" />
         <img src="https://i.ibb.co.com/KjH9gMN4/images-1.jpg" alt="Logo Tengah" class="school-logo" />
@@ -500,19 +493,13 @@
       </div>
     </div>
 
-    <!-- Slide 2 -->
-    <div class="slide" data-duration="6000" data-speech="Bus From Traveller Robotica Jakarta">
+    <!-- Slide 3 -->
+    <div class="slide" data-duration="6000" data-sound="chime">
       <div class="title-gold">Bus From Traveller Robotica Jakarta</div>
     </div>
 
-    <!-- Slide 3 (TANPA SUARA AI - JAM) -->
-    <div class="slide" data-duration="6500">
-      <div class="clock-time" id="liveTime">00:00:00</div>
-      <div class="clock-date" id="liveDate">Memuat tanggal...</div>
-    </div>
-
     <!-- Slide 4 -->
-    <div class="slide" data-duration="7000" data-speech="Study on tour. Lebakwangi, to Denpasar, to Kota Batu">
+    <div class="slide" data-duration="7000" data-sound="chime">
       <div class="title-gold stagger d1">Study on tour</div>
       <div class="subtitle stagger d2">
         Lebakwangi <span class="route-arrow">→</span> Denpasar <span class="route-arrow">→</span> Kota Batu
@@ -520,24 +507,24 @@
     </div>
 
     <!-- Slide 5 -->
-    <div class="slide" data-duration="9500" data-speech="SMA Negeri 1 Lebakwangi, menuju Taman Budaya Provinsi Bali Werdhi Budaya Art Centre, menuju Jatim Park 1 dan Jatim Park 2">
+    <div class="slide" data-duration="9500" data-sound="chime">
       <div class="route-text">
         SMA NEGERI 1 LEBAKWANGI <span class="route-arrow">→</span> TAMAN BUDAYA PROVINSI BALI WERDHI BUDAYA ART CENTRE <span class="route-arrow">→</span> JATIM PARK 1 &amp; JATIM PARK 2
       </div>
     </div>
 
     <!-- Slide 6 -->
-    <div class="slide" data-duration="4500" data-speech="Type bus">
+    <div class="slide" data-duration="4500" data-sound="chime">
       <div class="title-gold">Type bus</div>
     </div>
 
     <!-- Slide 7 -->
-    <div class="slide" data-duration="6000" data-speech="Big Bus VVIP, Jetbus">
+    <div class="slide" data-duration="6000" data-sound="chime">
       <div class="title-gold">Big Bus VVIP (Jetbus)</div>
     </div>
 
     <!-- Slide 8 -->
-    <div class="slide" data-duration="6500" data-speech="Seating Configuration: 2 2 wider aisle space">
+    <div class="slide" data-duration="6500" data-sound="chime">
       <div class="title-gold stagger d1" style="font-size: clamp(2.2rem, 4.8vw, 4.2rem);">Seating Configuration:</div>
       <div class="subtitle stagger d2" style="color: #00f0ff; text-shadow: 0 0 22px rgba(0,240,255,0.5);">
         2-2 wider aisle space
@@ -545,7 +532,7 @@
     </div>
 
     <!-- Slide 9 -->
-    <div class="slide" data-duration="22000" data-speech="Comfort: AC, Reclining seats, seat belts, USB ports, Type-C ports and Lightning ports. TV: Youtube, Netflix, Vidio, iQIYI, Viu, WeTV, Rakuten Viki, Plex, Viddsee, Windows 11 version 26H1. Wifi: Asus ZenWiFi BQ16, Type wifi: WIFI 7 802.11be, super wide channel 320 megahertz, Multi-Link Operation. Audio: Focal K2 EVO, as well as underfloor and overhead luggage compartment.">
+    <div class="slide" data-duration="12500" data-sound="chime">
       <div class="spec-list">
         <div class="spec-item stagger d1">
           <span class="spec-label">Comform:</span> AC, Reclining seats, seat belts, USB ports/Type-C ports and Lightning ports
@@ -563,7 +550,7 @@
     </div>
 
     <!-- Slide 10 -->
-    <div class="slide" data-duration="10000" data-speech="Safety: Fire extinguishers, emergency windows, hammers, emergency exits and CCTV. Only Cimoy can access.">
+    <div class="slide" data-duration="8500" data-sound="chime">
       <div class="title-gold stagger d1" style="font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 24px;">Safety</div>
       <div class="subtitle stagger d2" style="font-size: clamp(1.35rem, 2.8vw, 2.5rem);">
         Fire extinguishers, emergency windows, hammers, emerergency exits and CCTV
@@ -571,19 +558,18 @@
       </div>
     </div>
 
-    <!-- Slide 11 (Logo Tambahan di Kiri + Logo Moxxyy + Efek Asap) -->
-    <div class="slide" data-duration="8500" data-speech="Programming by Moxxyy">
+    <!-- Slide 11 (Teks Programming di atas, Logo di bawah, tanpa teks Moxxyy) -->
+    <div class="slide" data-duration="9000" data-sound="finale">
       <div class="smoke-container">
         <div class="smoke-puff p1"></div>
         <div class="smoke-puff p2"></div>
         <div class="smoke-puff p3"></div>
         <div class="smoke-puff p4"></div>
+        <div class="moxxyy-sub">Programming</div>
         <div class="logo-row">
           <img src="https://i.ibb.co.com/9kKbskNb/Gemini-Generated-Image-4b2b147b95e3dd86.png" alt="Logo Tambahan" class="user-logo left-logo" />
           <img src="https://i.ibb.co.com/HfYVjRW4/Gemini-Generated-Image-13f0c3b9f0c2e8da.png" alt="Logo Moxxyy" class="user-logo main-logo" />
         </div>
-        <div class="moxxyy-sub">Programming</div>
-        <div class="moxxyy-title">Moxxyy</div>
       </div>
     </div>
 
@@ -610,7 +596,7 @@
     // Partikel Latar Belakang Emas
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
-    let particles = [];
+    const particles = [];
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -673,86 +659,107 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // ================= SUARA AI OTOMATIS (WEB SPEECH API) =================
-    const synth = window.speechSynthesis;
-    let availableVoices = [];
+    // ================= SUARA NON-AI (WEB AUDIO CHIME / FILE LOKAL) =================
+    const CUSTOM_SLIDE_AUDIO = {
+      // 1: 'slide2.mp3',
+    };
 
-    function loadVoices() {
-      availableVoices = synth.getVoices();
+    let audioCtx = null;
+    let activeAudioEl = null;
+
+    function ensureAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) audioCtx = new AudioContextClass();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
     }
-    loadVoices();
-    if (synth.onvoiceschanged !== undefined) {
-      synth.onvoiceschanged = loadVoices;
+
+    function playTone(freq, startOffset, duration, peakGain = 0.08) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + startOffset;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.05);
     }
 
-    function speakText(text, isIndonesian = false) {
-      if (!synth || !text) return;
-      synth.cancel(); // Hentikan suara sebelumnya agar tidak bertumpuk
+    function playSlideSound(index, mode) {
+      if (mode === 'none') return;
 
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.rate = 0.96; // Kecepatan bicara jelas dan elegan
-      utter.pitch = 1.0;
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl.currentTime = 0;
+        activeAudioEl = null;
+      }
 
-      // Pilih suara yang paling sesuai (Indonesia untuk Slide 5, Inggris/Indonesia untuk lainnya)
-      const targetLang = isIndonesian ? 'id' : 'en';
-      const chosenVoice =
-        availableVoices.find(v => v.lang.toLowerCase().startsWith(targetLang)) ||
-        availableVoices.find(v => v.lang.toLowerCase().startsWith('id')) ||
-        availableVoices[0];
+      if (CUSTOM_SLIDE_AUDIO[index]) {
+        const el = new Audio(CUSTOM_SLIDE_AUDIO[index]);
+        activeAudioEl = el;
+        el.play().catch(() => {});
+        return;
+      }
 
-      if (chosenVoice) {
-        utter.voice = chosenVoice;
-        utter.lang = chosenVoice.lang;
+      ensureAudioContext();
+      if (!audioCtx) return;
+
+      if (mode === 'finale') {
+        playTone(523.25, 0.0, 1.1, 0.07);
+        playTone(659.25, 0.14, 1.2, 0.07);
+        playTone(783.99, 0.28, 1.5, 0.08);
+        playTone(1046.5, 0.45, 2.0, 0.07);
       } else {
-        utter.lang = isIndonesian ? 'id-ID' : 'en-US';
-      }
-
-      synth.speak(utter);
-    }
-
-    // Unlock audio otomatis saat pertama kali klik / tekan tombol di TV
-    let audioUnlocked = false;
-    function unlockAudio() {
-      if (!audioUnlocked && synth) {
-        audioUnlocked = true;
-        const currentSlide = slides[currentIndex];
-        const speechText = currentSlide.getAttribute('data-speech');
-        if (speechText) {
-          speakText(speechText, currentIndex === 4);
-        }
+        playTone(587.33, 0.0, 0.75, 0.06);
+        playTone(880.0, 0.12, 1.0, 0.05);
       }
     }
-    window.addEventListener('click', unlockAudio, { once: true });
-    window.addEventListener('keydown', unlockAudio, { once: true });
 
-    // ================= LOOP SLIDE OTOMATIS =================
+    window.addEventListener('pointerdown', () => {
+      ensureAudioContext();
+      playSlideSound(currentIndex, slides[currentIndex]?.getAttribute('data-sound') || 'none');
+    }, { once: true });
+
+    window.addEventListener('keydown', () => {
+      ensureAudioContext();
+      playSlideSound(currentIndex, slides[currentIndex]?.getAttribute('data-sound') || 'none');
+    }, { once: true });
+
+    // ================= LOOP SLIDE OTOMATIS (TANPA KONTROL) =================
     const slides = document.querySelectorAll('.slide');
     let currentIndex = 0;
+    let exitTimer = null;
+    let nextTimer = null;
 
     function showSlide(index) {
+      clearTimeout(exitTimer);
+      clearTimeout(nextTimer);
+
       slides.forEach((s, i) => {
         s.classList.remove('active', 'exit');
         if (i === index) s.classList.add('active');
       });
 
-      // Jalankan suara AI jika slide memiliki atribut data-speech (Slide 3/Jam tidak punya)
-      const speechText = slides[index].getAttribute('data-speech');
-      if (speechText) {
-        setTimeout(() => {
-          // index 4 adalah Slide 5 (Bahasa Indonesia)
-          speakText(speechText, index === 4);
-        }, 450);
-      } else if (synth) {
-        synth.cancel();
-      }
+      const soundMode = slides[index].getAttribute('data-sound') || 'chime';
+      playSlideSound(index, soundMode);
 
       const duration = parseInt(slides[index].getAttribute('data-duration'), 10) || 6000;
 
-      setTimeout(() => {
+      exitTimer = setTimeout(() => {
         slides[index].classList.remove('active');
         slides[index].classList.add('exit');
 
-        setTimeout(() => {
+        nextTimer = setTimeout(() => {
           currentIndex = (index + 1) % slides.length;
           showSlide(currentIndex);
         }, 1150);
