@@ -458,9 +458,56 @@
       0% { transform: translateX(0%); }
       100% { transform: translateX(-50%); }
     }
+
+    /* ================= AUDIO UNLOCK OVERLAY ================= */
+    #audioGate {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      background: rgba(3, 3, 6, 0.86);
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      transition: opacity 0.5s ease;
+    }
+
+    #audioGate.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gate-btn {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.6vw, 2.1rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: #050508;
+      background: linear-gradient(135deg, #fff3c4, #e5c158, #b88a1e);
+      border: none;
+      border-radius: 999px;
+      padding: 18px 44px;
+      box-shadow: 0 0 35px rgba(229, 193, 88, 0.55);
+      cursor: pointer;
+    }
+
+    .gate-note {
+      font-size: 1rem;
+      color: #d9d0b8;
+      letter-spacing: 1px;
+    }
   </style>
 </head>
 <body>
+
+  <!-- Overlay Aktifkan Audio TV/Browser -->
+  <div id="audioGate" role="button" tabindex="0">
+    <button class="gate-btn" type="button">MULAI DISPLAY VVIP</button>
+    <div class="gate-note">Klik / tekan tombol remote sekali untuk mengaktifkan audio narasi</div>
+  </div>
 
   <!-- Latar Partikel Emas Halus -->
   <canvas id="particles"></canvas>
@@ -473,14 +520,14 @@
 
   <div class="stage">
 
-    <!-- Slide 1 (DEPAN: JAM, HARI, TANGGAL - JEDA 2 MENIT - TANPA SUARA) -->
+    <!-- Slide 1 (DEPAN: JAM, HARI, TANGGAL - JEDA 2 MENIT - HENING) -->
     <div class="slide" data-duration="120000" data-sound="none">
       <div class="clock-time" id="liveTime">00:00:00</div>
       <div class="clock-date" id="liveDate">Memuat tanggal...</div>
     </div>
 
-    <!-- Slide 2 (Smangi kiri, Logo tengah, Spensangi kanan - tanpa latar kotak) -->
-    <div class="slide" data-duration="6500" data-sound="chime">
+    <!-- Slide 2 -->
+    <div class="slide" data-duration="9500" data-sound="audio">
       <div class="school-logo-row stagger d1">
         <img src="https://i.ibb.co.com/VWzxX0Sw/28119031-Whats-App-Image-2024-05-27-at-1-33-54-PM-removebg-preview-1-600x756.png" alt="Logo Smangi" class="school-logo" />
         <img src="https://i.ibb.co.com/KjH9gMN4/images-1.jpg" alt="Logo Tengah" class="school-logo" />
@@ -494,12 +541,12 @@
     </div>
 
     <!-- Slide 3 -->
-    <div class="slide" data-duration="6000" data-sound="chime">
+    <div class="slide" data-duration="7000" data-sound="audio">
       <div class="title-gold">Bus From Traveller Robotica Jakarta</div>
     </div>
 
     <!-- Slide 4 -->
-    <div class="slide" data-duration="7000" data-sound="chime">
+    <div class="slide" data-duration="8000" data-sound="audio">
       <div class="title-gold stagger d1">Study on tour</div>
       <div class="subtitle stagger d2">
         Lebakwangi <span class="route-arrow">→</span> Denpasar <span class="route-arrow">→</span> Kota Batu
@@ -507,24 +554,24 @@
     </div>
 
     <!-- Slide 5 -->
-    <div class="slide" data-duration="9500" data-sound="chime">
+    <div class="slide" data-duration="12000" data-sound="audio">
       <div class="route-text">
         SMA NEGERI 1 LEBAKWANGI <span class="route-arrow">→</span> TAMAN BUDAYA PROVINSI BALI WERDHI BUDAYA ART CENTRE <span class="route-arrow">→</span> JATIM PARK 1 &amp; JATIM PARK 2
       </div>
     </div>
 
     <!-- Slide 6 -->
-    <div class="slide" data-duration="4500" data-sound="chime">
+    <div class="slide" data-duration="5000" data-sound="audio">
       <div class="title-gold">Type bus</div>
     </div>
 
     <!-- Slide 7 -->
-    <div class="slide" data-duration="6000" data-sound="chime">
+    <div class="slide" data-duration="6000" data-sound="audio">
       <div class="title-gold">Big Bus VVIP (Jetbus)</div>
     </div>
 
     <!-- Slide 8 -->
-    <div class="slide" data-duration="6500" data-sound="chime">
+    <div class="slide" data-duration="7000" data-sound="audio">
       <div class="title-gold stagger d1" style="font-size: clamp(2.2rem, 4.8vw, 4.2rem);">Seating Configuration:</div>
       <div class="subtitle stagger d2" style="color: #00f0ff; text-shadow: 0 0 22px rgba(0,240,255,0.5);">
         2-2 wider aisle space
@@ -532,34 +579,34 @@
     </div>
 
     <!-- Slide 9 -->
-    <div class="slide" data-duration="12500" data-sound="chime">
+    <div class="slide" data-duration="28000" data-sound="audio">
       <div class="spec-list">
         <div class="spec-item stagger d1">
-          <span class="spec-label">Comform:</span> AC, Reclining seats, seat belts, USB ports/Type-C ports and Lightning ports
+          <span class="spec-label">Comfort:</span> AC, Reclining seats, seat belts, USB ports/Type-C ports and Lightning ports
         </div>
         <div class="spec-item stagger d2">
-          <span class="spec-label">TV:</span> Youtube, Netflix, Vidio, iQIYI, Viu, WeTV, Ratukuten Viki, Plex, Viddsee, Windows 11 version 26H1
+          <span class="spec-label">TV:</span> YouTube, Netflix, Vidio, iQIYI, Viu, WeTV, Rakuten Viki, Plex, Viddsee, Windows 11 version 26H1
         </div>
         <div class="spec-item stagger d3">
-          <span class="spec-label">Wifi:</span> Asus ZenWiFi BQ16 &nbsp;|&nbsp; <span class="spec-label">Type wifi:</span> WIFI 7 (802.11be), super wide channel (320MHz), Multi-Link Operation
+          <span class="spec-label">WiFi:</span> Asus ZenWiFi BQ16 &nbsp;|&nbsp; <span class="spec-label">Type WiFi:</span> WiFi 7 (802.11be), super wide channel (320MHz), Multi-Link Operation
         </div>
         <div class="spec-item stagger d4">
-          <span class="spec-label">name audio:</span> Focal K2 EVO, as well as underfloor and overhead luggage compartment
+          <span class="spec-label">Audio:</span> Focal K2 EVO, as well as underfloor and overhead luggage compartment
         </div>
       </div>
     </div>
 
     <!-- Slide 10 -->
-    <div class="slide" data-duration="8500" data-sound="chime">
+    <div class="slide" data-duration="12000" data-sound="audio">
       <div class="title-gold stagger d1" style="font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 24px;">Safety</div>
       <div class="subtitle stagger d2" style="font-size: clamp(1.35rem, 2.8vw, 2.5rem);">
-        Fire extinguishers, emergency windows, hammers, emerergency exits and CCTV
+        Fire extinguishers, emergency windows, hammers, emergency exits and CCTV
         <span style="color:#ff4d5e; text-shadow: 0 0 18px rgba(255,77,94,0.6);">(Only Cimoy can access)</span>
       </div>
     </div>
 
     <!-- Slide 11 (Teks Programming di atas, Logo di bawah, tanpa teks Moxxyy) -->
-    <div class="slide" data-duration="9000" data-sound="finale">
+    <div class="slide" data-duration="10000" data-sound="finale">
       <div class="smoke-container">
         <div class="smoke-puff p1"></div>
         <div class="smoke-puff p2"></div>
@@ -593,7 +640,7 @@
   </div>
 
   <script>
-    // Partikel Latar Belakang Emas
+    // ================= PARTIKEL LATAR EMAS =================
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
     const particles = [];
@@ -636,7 +683,7 @@
     }
     animateParticles();
 
-    // Update Jam & Tanggal
+    // ================= JAM & TANGGAL REALTIME =================
     function updateClock() {
       const now = new Date();
       const timeStr = now.toLocaleTimeString('id-ID', {
@@ -659,83 +706,99 @@
     updateClock();
     setInterval(updateClock, 1000);
 
-    // ================= SUARA NON-AI (WEB AUDIO CHIME / FILE LOKAL) =================
-    const CUSTOM_SLIDE_AUDIO = {
-      // 1: 'slide2.mp3',
+    // ================= MAPPING AUDIO .WAV YANG DIKIRIM =================
+    // Letakkan semua file .wav di folder yang sama dengan HTML ini.
+    const SLIDE_AUDIO = {
+      1: 'slide_02.wav',
+      2: 'slide_03.wav',
+      3: 'slide_04.wav',
+      4: 'slide_05.wav',
+      5: 'slide_06.wav',
+      6: 'slide_07.wav',
+      7: 'slide_08.wav',
+      8: 'slide_09.wav',
+      9: 'slide_10.wav',
+      10: 'slide_11_moksi.wav',
     };
 
     let audioCtx = null;
-    let activeAudioEl = null;
+    let activeAudio = null;
+    let audioUnlocked = false;
+    let slideToken = 0;
 
-    function ensureAudioContext() {
+    function ensureAudioCtx() {
       if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) audioCtx = new AudioContextClass();
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
       }
       if (audioCtx && audioCtx.state === 'suspended') {
         audioCtx.resume().catch(() => {});
       }
     }
 
-    function playTone(freq, startOffset, duration, peakGain = 0.08) {
+    function playChimeFallback(isFinale) {
+      if (!audioUnlocked) return;
+      ensureAudioCtx();
       if (!audioCtx) return;
-      const now = audioCtx.currentTime + startOffset;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
 
-      gain.gain.setValueAtTime(0.0001, now);
-      gain.gain.exponentialRampToValueAtTime(peakGain, now + 0.04);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      const notes = isFinale
+        ? [523.25, 659.25, 783.99, 1046.5]
+        : [587.33, 880.0];
 
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start(now);
-      osc.stop(now + duration + 0.05);
+      notes.forEach((freq, idx) => {
+        const t = audioCtx.currentTime + idx * 0.14;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, t);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.055, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(t);
+        osc.stop(t + 0.9);
+      });
     }
 
-    function playSlideSound(index, mode) {
+    function stopCurrentAudio() {
+      if (activeAudio) {
+        activeAudio.onended = null;
+        activeAudio.onerror = null;
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+    }
+
+    function playSlideAudio(index, slideEl, token) {
+      stopCurrentAudio();
+      const mode = slideEl.getAttribute('data-sound') || 'audio';
       if (mode === 'none') return;
 
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl.currentTime = 0;
-        activeAudioEl = null;
-      }
-
-      if (CUSTOM_SLIDE_AUDIO[index]) {
-        const el = new Audio(CUSTOM_SLIDE_AUDIO[index]);
-        activeAudioEl = el;
-        el.play().catch(() => {});
+      const src = SLIDE_AUDIO[index];
+      if (!src) {
+        playChimeFallback(mode === 'finale');
         return;
       }
 
-      ensureAudioContext();
-      if (!audioCtx) return;
+      const el = new Audio(src);
+      el.preload = 'auto';
+      activeAudio = el;
 
-      if (mode === 'finale') {
-        playTone(523.25, 0.0, 1.1, 0.07);
-        playTone(659.25, 0.14, 1.2, 0.07);
-        playTone(783.99, 0.28, 1.5, 0.08);
-        playTone(1046.5, 0.45, 2.0, 0.07);
-      } else {
-        playTone(587.33, 0.0, 0.75, 0.06);
-        playTone(880.0, 0.12, 1.0, 0.05);
+      el.onerror = () => {
+        if (token !== slideToken) return;
+        playChimeFallback(mode === 'finale');
+      };
+
+      if (audioUnlocked) {
+        el.play().catch(() => {
+          if (token === slideToken) playChimeFallback(mode === 'finale');
+        });
       }
     }
 
-    window.addEventListener('pointerdown', () => {
-      ensureAudioContext();
-      playSlideSound(currentIndex, slides[currentIndex]?.getAttribute('data-sound') || 'none');
-    }, { once: true });
-
-    window.addEventListener('keydown', () => {
-      ensureAudioContext();
-      playSlideSound(currentIndex, slides[currentIndex]?.getAttribute('data-sound') || 'none');
-    }, { once: true });
-
-    // ================= LOOP SLIDE OTOMATIS (TANPA KONTROL) =================
+    // ================= LOOP SLIDE OTOMATIS =================
     const slides = document.querySelectorAll('.slide');
     let currentIndex = 0;
     let exitTimer = null;
@@ -744,27 +807,49 @@
     function showSlide(index) {
       clearTimeout(exitTimer);
       clearTimeout(nextTimer);
+      slideToken += 1;
+      const token = slideToken;
 
       slides.forEach((s, i) => {
         s.classList.remove('active', 'exit');
         if (i === index) s.classList.add('active');
       });
 
-      const soundMode = slides[index].getAttribute('data-sound') || 'chime';
-      playSlideSound(index, soundMode);
+      playSlideAudio(index, slides[index], token);
 
       const duration = parseInt(slides[index].getAttribute('data-duration'), 10) || 6000;
 
       exitTimer = setTimeout(() => {
+        if (token !== slideToken) return;
         slides[index].classList.remove('active');
         slides[index].classList.add('exit');
 
         nextTimer = setTimeout(() => {
+          if (token !== slideToken) return;
           currentIndex = (index + 1) % slides.length;
           showSlide(currentIndex);
         }, 1150);
       }, duration);
     }
+
+    // ================= UNLOCK AUDIO ON START =================
+    const gate = document.getElementById('audioGate');
+    function unlockAndStart() {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      ensureAudioCtx();
+      gate.classList.add('hidden');
+      setTimeout(() => gate.remove(), 550);
+      playSlideAudio(currentIndex, slides[currentIndex], slideToken);
+    }
+
+    gate.addEventListener('click', unlockAndStart);
+    gate.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        unlockAndStart();
+      }
+    });
 
     showSlide(currentIndex);
   </script>
