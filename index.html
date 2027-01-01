@@ -6,513 +6,86 @@
   <title>TV Display VVIP - Smangi & Spensangi Study Tour</title>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
+    * { margin: 0; padding: 0; box-sizing: border-box; }
     html, body {
-      width: 100%;
-      height: 100%;
-      background-color: #030306;
-      color: #f4e4c1;
+      width: 100%; height: 100%;
+      background-color: #030306; color: #f4e4c1;
       font-family: 'Montserrat', sans-serif;
-      overflow: hidden;
-      cursor: none;
+      overflow: hidden; cursor: none;
     }
+    #particles { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+    .led-border { position: fixed; z-index: 9999; pointer-events: none; }
+    .led-top, .led-bottom { left: 0; width: 100%; height: 7px; background-size: 300% 100%; }
+    .led-left, .led-right { top: 0; width: 7px; height: 100%; background-size: 100% 300%; }
+    .led-top { top: 0; background-image: linear-gradient(90deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040); animation: rgbRunH 3.5s linear infinite; }
+    .led-bottom { bottom: 0; background-image: linear-gradient(90deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040); animation: rgbRunH 3.5s linear infinite reverse; }
+    .led-left { left: 0; background-image: linear-gradient(180deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040); animation: rgbRunV 3.5s linear infinite reverse; }
+    .led-right { right: 0; background-image: linear-gradient(180deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040); animation: rgbRunV 3.5s linear infinite; }
+    @keyframes rgbRunH { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    @keyframes rgbRunV { 0% { background-position: 50% 0%; } 100% { background-position: 50% 300%; } }
 
-    /* ================= CANVAS PARTIKEL HALUS ================= */
-    #particles {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* ================= LED RGB RUNNING BORDER ================= */
-    .led-border {
-      position: fixed;
-      z-index: 9999;
-      pointer-events: none;
-    }
-
-    .led-top {
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 7px;
-      background: linear-gradient(90deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040);
-      background-size: 300% 100%;
-      animation: rgbRunH 3.5s linear infinite;
-      box-shadow: 0 0 22px rgba(0, 240, 255, 0.7), 0 0 8px #ffffff;
-    }
-
-    .led-bottom {
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 7px;
-      background: linear-gradient(90deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040);
-      background-size: 300% 100%;
-      animation: rgbRunH 3.5s linear infinite reverse;
-      box-shadow: 0 0 22px rgba(255, 0, 183, 0.7), 0 0 8px #ffffff;
-    }
-
-    .led-left {
-      top: 0;
-      left: 0;
-      width: 7px;
-      height: 100%;
-      background: linear-gradient(180deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040);
-      background-size: 100% 300%;
-      animation: rgbRunV 3.5s linear infinite reverse;
-      box-shadow: 0 0 22px rgba(0, 255, 102, 0.7), 0 0 8px #ffffff;
-    }
-
-    .led-right {
-      top: 0;
-      right: 0;
-      width: 7px;
-      height: 100%;
-      background: linear-gradient(180deg, #ff0040, #ff7b00, #ffe600, #00ff66, #00f0ff, #0040ff, #b300ff, #ff00b7, #ff0040);
-      background-size: 100% 300%;
-      animation: rgbRunV 3.5s linear infinite;
-      box-shadow: 0 0 22px rgba(179, 0, 255, 0.7), 0 0 8px #ffffff;
-    }
-
-    @keyframes rgbRunH {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 300% 50%; }
-    }
-
-    @keyframes rgbRunV {
-      0% { background-position: 50% 0%; }
-      100% { background-position: 50% 300%; }
-    }
-
-    /* ================= STAGE & SLIDES ================= */
     .stage {
-      position: relative;
-      z-index: 2;
-      width: 100vw;
-      height: calc(100vh - 57px);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 60px;
-      text-align: center;
+      position: relative; z-index: 2;
+      width: 100vw; height: calc(100vh - 57px);
+      display: flex; justify-content: center; align-items: center;
+      padding: 60px; text-align: center;
       background: radial-gradient(circle at center, #121629 0%, #06070d 55%, #020204 100%);
     }
-
     .slide {
-      position: absolute;
-      width: 92%;
-      max-width: 1550px;
-      opacity: 0;
-      filter: blur(32px);
-      transform: scale(0.92);
-      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                  filter 1.15s cubic-bezier(0.22, 1, 0.36, 1),
-                  transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+      position: absolute; width: 92%; max-width: 1550px;
+      opacity: 0; filter: blur(32px); transform: scale(0.92);
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), filter 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
     }
-
-    .slide.active {
-      opacity: 1;
-      filter: blur(0px);
-      transform: scale(1);
-    }
-
-    .slide.exit {
-      opacity: 0;
-      filter: blur(32px);
-      transform: scale(1.08);
-    }
-
-    .stagger {
-      opacity: 0;
-      filter: blur(16px);
-      transform: translateY(20px);
-      transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease;
-    }
-
-    .slide.active .stagger {
-      opacity: 1;
-      filter: blur(0px);
-      transform: translateY(0);
-    }
-
+    .slide.active { opacity: 1; filter: blur(0px); transform: scale(1); }
+    .slide.exit { opacity: 0; filter: blur(32px); transform: scale(1.08); }
+    .stagger { opacity: 0; filter: blur(16px); transform: translateY(20px); transition: opacity 0.9s ease, filter 0.9s ease, transform 0.9s ease; }
+    .slide.active .stagger { opacity: 1; filter: blur(0px); transform: translateY(0); }
     .slide.active .stagger.d1 { transition-delay: 0.2s; }
     .slide.active .stagger.d2 { transition-delay: 0.5s; }
     .slide.active .stagger.d3 { transition-delay: 0.8s; }
     .slide.active .stagger.d4 { transition-delay: 1.1s; }
 
-    /* ================= LOGO STYLING (NO BG BOX) ================= */
-    .school-logo-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 44px;
-      margin-bottom: 28px;
-      background: transparent;
-    }
+    .school-logo-row { display: flex; justify-content: center; align-items: center; gap: 44px; margin-bottom: 28px; }
+    .school-logo { max-width: 215px; max-height: 215px; width: auto; height: auto; object-fit: contain; filter: drop-shadow(0 0 22px rgba(229, 193, 88, 0.45)); }
+    .school-tags { display: flex; justify-content: center; align-items: center; gap: 18px; margin-top: 22px; flex-wrap: wrap; }
+    .school-pill { padding: 10px 28px; border-radius: 999px; border: 1px solid rgba(229, 193, 88, 0.55); background: rgba(229, 193, 88, 0.12); color: #fff3d1; font-size: clamp(1.1rem, 2.2vw, 1.9rem); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
 
-    .school-logo {
-      max-width: 215px;
-      max-height: 215px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      background: transparent;
-      mix-blend-mode: screen;
-      filter: contrast(1.18) brightness(1.06) drop-shadow(0 0 22px rgba(229, 193, 88, 0.45));
-    }
-
-    .school-tags {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 18px;
-      margin-top: 22px;
-      flex-wrap: wrap;
-    }
-
-    .school-pill {
-      padding: 10px 28px;
-      border-radius: 999px;
-      border: 1px solid rgba(229, 193, 88, 0.55);
-      background: rgba(229, 193, 88, 0.12);
-      color: #fff3d1;
-      font-size: clamp(1.1rem, 2.2vw, 1.9rem);
-      font-weight: 700;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      box-shadow: 0 0 20px rgba(229, 193, 88, 0.2);
-    }
-
-    .logo-row {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 36px;
-      margin-top: 22px;
-    }
-
-    .user-logo {
-      max-width: 240px;
-      max-height: 240px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      opacity: 0;
-      filter: blur(22px);
-      transform: translateY(25px) scale(0.9);
-    }
-
-    .slide.active .user-logo.left-logo {
-      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.45s;
-    }
-
-    .slide.active .user-logo.main-logo {
-      animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s;
-    }
-
+    .logo-row { position: relative; z-index: 2; display: flex; justify-content: center; align-items: center; gap: 36px; margin-top: 22px; }
+    .user-logo { max-width: 240px; max-height: 240px; width: auto; height: auto; object-fit: contain; opacity: 0; filter: blur(22px); transform: translateY(25px) scale(0.9); }
+    .slide.active .user-logo.left-logo { animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.45s; }
+    .slide.active .user-logo.main-logo { animation: revealSmokeLogo 2.4s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.7s; }
     @keyframes revealSmokeLogo {
-      0% {
-        opacity: 0;
-        filter: blur(22px) drop-shadow(0 0 0px rgba(0, 240, 255, 0));
-        transform: translateY(25px) scale(0.9);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px) drop-shadow(0 0 28px rgba(0, 240, 255, 0.65));
-        transform: translateY(0) scale(1);
-      }
+      0% { opacity: 0; filter: blur(22px); transform: translateY(25px) scale(0.9); }
+      100% { opacity: 1; filter: blur(0px) drop-shadow(0 0 28px rgba(0, 240, 255, 0.65)); transform: translateY(0) scale(1); }
     }
 
-    /* ================= TIPOGRAFI ================= */
-    .title-gold {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(2.8rem, 6.5vw, 6rem);
-      font-weight: 800;
-      letter-spacing: 4px;
-      background: linear-gradient(135deg, #fff8e1 0%, #e5c158 35%, #b88a1e 65%, #fff0bd 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 28px rgba(229, 193, 88, 0.3));
-      line-height: 1.2;
-    }
+    .title-gold { font-family: 'Cinzel', serif; font-size: clamp(2.8rem, 6.5vw, 6rem); font-weight: 800; letter-spacing: 4px; background: linear-gradient(135deg, #fff8e1 0%, #e5c158 35%, #b88a1e 65%, #fff0bd 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1.2; }
+    .subtitle { font-size: clamp(1.5rem, 3.2vw, 3rem); font-weight: 600; color: #ffffff; margin-top: 22px; letter-spacing: 2px; line-height: 1.5; }
+    .route-text { font-size: clamp(1.5rem, 2.8vw, 2.7rem); font-weight: 700; color: #f8e8c8; line-height: 1.65; letter-spacing: 1.5px; }
+    .route-arrow { color: #00f0ff; margin: 0 8px; }
+    .clock-time { font-family: 'Cinzel', serif; font-size: clamp(4.5rem, 12vw, 10rem); font-weight: 800; color: #ffffff; letter-spacing: 8px; }
+    .clock-date { font-size: clamp(1.6rem, 3.4vw, 3.2rem); font-weight: 600; color: #e5c158; margin-top: 16px; text-transform: uppercase; letter-spacing: 4px; }
+    .spec-list { display: flex; flex-direction: column; align-items: center; gap: 20px; }
+    .spec-item { font-size: clamp(1.15rem, 2.05vw, 1.95rem); font-weight: 600; color: #f2f2f2; line-height: 1.45; background: rgba(229, 193, 88, 0.08); padding: 16px 32px; border-radius: 16px; border: 1px solid rgba(229, 193, 88, 0.32); width: 100%; max-width: 1380px; }
+    .spec-label { color: #f0cb65; font-weight: 800; }
 
-    .subtitle {
-      font-size: clamp(1.5rem, 3.2vw, 3rem);
-      font-weight: 600;
-      color: #ffffff;
-      margin-top: 22px;
-      letter-spacing: 2px;
-      line-height: 1.5;
-      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
-    }
+    .smoke-container { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60vh; }
+    .moxxyy-sub { position: relative; z-index: 2; font-family: 'Cinzel', serif; font-size: clamp(1.8rem, 3.8vw, 3.2rem); font-weight: 800; letter-spacing: 10px; color: #e5c158; text-transform: uppercase; margin-bottom: 12px; opacity: 0; filter: blur(18px); }
+    .slide.active .moxxyy-sub { animation: revealSmoke 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.25s; }
+    @keyframes revealSmoke { 0% { opacity: 0; filter: blur(26px); transform: translateY(30px) scale(0.92); } 100% { opacity: 1; filter: blur(0px); transform: translateY(0) scale(1); } }
 
-    .route-text {
-      font-size: clamp(1.5rem, 2.8vw, 2.7rem);
-      font-weight: 700;
-      color: #f8e8c8;
-      line-height: 1.65;
-      letter-spacing: 1.5px;
-      text-shadow: 0 0 25px rgba(229, 193, 88, 0.25);
-    }
-
-    .route-arrow {
-      color: #00f0ff;
-      text-shadow: 0 0 18px rgba(0, 240, 255, 0.7);
-      margin: 0 8px;
-    }
-
-    .clock-time {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(4.5rem, 12vw, 10rem);
-      font-weight: 800;
-      color: #ffffff;
-      letter-spacing: 8px;
-      text-shadow: 0 0 40px rgba(0, 240, 255, 0.55), 0 0 80px rgba(0, 64, 255, 0.3);
-    }
-
-    .clock-date {
-      font-size: clamp(1.6rem, 3.4vw, 3.2rem);
-      font-weight: 600;
-      color: #e5c158;
-      margin-top: 16px;
-      text-transform: uppercase;
-      letter-spacing: 4px;
-    }
-
-    .spec-list {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .spec-item {
-      font-size: clamp(1.15rem, 2.05vw, 1.95rem);
-      font-weight: 600;
-      color: #f2f2f2;
-      line-height: 1.45;
-      background: linear-gradient(90deg, rgba(255, 255, 255, 0.03), rgba(229, 193, 88, 0.08), rgba(255, 255, 255, 0.03));
-      backdrop-filter: blur(8px);
-      padding: 16px 32px;
-      border-radius: 16px;
-      border: 1px solid rgba(229, 193, 88, 0.32);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
-      width: 100%;
-      max-width: 1380px;
-    }
-
-    .spec-label {
-      color: #f0cb65;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    /* ================= SLIDE 11: CINEMATIC SMOKE ================= */
-    .smoke-container {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 60vh;
-    }
-
-    .smoke-puff {
-      position: absolute;
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(210, 220, 240, 0.28) 0%, rgba(120, 130, 160, 0.12) 42%, transparent 72%);
-      border-radius: 50%;
-      filter: blur(50px);
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .slide.active .p1 { animation: smokeDrift1 6s ease-out infinite; }
-    .slide.active .p2 { animation: smokeDrift2 7s ease-out infinite 0.7s; }
-    .slide.active .p3 { animation: smokeDrift3 6.5s ease-out infinite 1.4s; }
-    .slide.active .p4 { animation: smokeDrift4 8s ease-out infinite 2.1s; }
-
-    @keyframes smokeDrift1 {
-      0% { transform: translate(-140px, 150px) scale(0.6); opacity: 0; }
-      35% { opacity: 0.75; }
-      100% { transform: translate(80px, -200px) scale(2.1); opacity: 0; }
-    }
-
-    @keyframes smokeDrift2 {
-      0% { transform: translate(150px, 160px) scale(0.5); opacity: 0; }
-      40% { opacity: 0.7; }
-      100% { transform: translate(-90px, -220px) scale(2.2); opacity: 0; }
-    }
-
-    @keyframes smokeDrift3 {
-      0% { transform: translate(0px, 120px) scale(0.8); opacity: 0; }
-      30% { opacity: 0.85; }
-      100% { transform: translate(-40px, -170px) scale(1.9); opacity: 0; }
-    }
-
-    @keyframes smokeDrift4 {
-      0% { transform: translate(60px, 180px) scale(0.7); opacity: 0; }
-      35% { opacity: 0.6; }
-      100% { transform: translate(120px, -190px) scale(2.3); opacity: 0; }
-    }
-
-    .moxxyy-sub {
-      position: relative;
-      z-index: 2;
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.8rem, 3.8vw, 3.2rem);
-      font-weight: 800;
-      letter-spacing: 10px;
-      color: #e5c158;
-      text-transform: uppercase;
-      text-shadow: 0 0 24px rgba(229, 193, 88, 0.5);
-      margin-bottom: 12px;
-      opacity: 0;
-      filter: blur(18px);
-    }
-
-    .slide.active .moxxyy-sub {
-      animation: revealSmoke 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.25s;
-    }
-
-    @keyframes revealSmoke {
-      0% {
-        opacity: 0;
-        filter: blur(26px);
-        transform: translateY(30px) scale(0.92);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    /* ================= GRAFIK TICKER (RUNNING TEXT) ================= */
-    .ticker-wrap {
-      position: fixed;
-      bottom: 7px;
-      left: 7px;
-      right: 7px;
-      height: 50px;
-      z-index: 9998;
-      background: linear-gradient(90deg, rgba(10, 12, 22, 0.95), rgba(22, 26, 44, 0.92), rgba(10, 12, 22, 0.95));
-      border-top: 1px solid rgba(229, 193, 88, 0.45);
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      pointer-events: none;
-    }
-
-    .ticker-badge {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      padding: 0 24px;
-      background: linear-gradient(135deg, #e5c158 0%, #b88a1e 100%);
-      color: #050508;
-      font-family: 'Cinzel', serif;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 6px 0 18px rgba(0, 0, 0, 0.6);
-      white-space: nowrap;
-    }
-
-    .ticker-track {
-      display: flex;
-      white-space: nowrap;
-      will-change: transform;
-      animation: tickerScroll 18s linear infinite;
-    }
-
-    .ticker-content {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      color: #fff3d1;
-      padding-left: 40px;
-    }
-
-    .ticker-dot {
-      color: #00f0ff;
-      margin: 0 24px;
-      text-shadow: 0 0 10px rgba(0, 240, 255, 0.8);
-    }
-
-    @keyframes tickerScroll {
-      0% { transform: translateX(0%); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* ================= AUDIO UNLOCK OVERLAY ================= */
-    #audioGate {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      background: rgba(3, 3, 6, 0.86);
-      backdrop-filter: blur(10px);
-      cursor: pointer;
-      transition: opacity 0.5s ease;
-    }
-
-    #audioGate.hidden {
-      opacity: 0;
-      pointer-events: none;
-    }
-
-    .gate-btn {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: #050508;
-      background: linear-gradient(135deg, #fff3c4, #e5c158, #b88a1e);
-      border: none;
-      border-radius: 999px;
-      padding: 18px 44px;
-      box-shadow: 0 0 35px rgba(229, 193, 88, 0.55);
-      cursor: pointer;
-    }
-
-    .gate-note {
-      font-size: 1rem;
-      color: #d9d0b8;
-      letter-spacing: 1px;
-    }
+    .ticker-wrap { position: fixed; bottom: 7px; left: 7px; right: 7px; height: 50px; z-index: 9998; background: rgba(10, 12, 22, 0.95); border-top: 1px solid rgba(229, 193, 88, 0.45); display: flex; align-items: center; overflow: hidden; pointer-events: none; }
+    .ticker-badge { height: 100%; padding: 0 24px; background: linear-gradient(135deg, #e5c158 0%, #b88a1e 100%); color: #050508; font-family: 'Cinzel', serif; font-weight: 800; display: flex; align-items: center; }
+    .ticker-track { display: flex; white-space: nowrap; animation: tickerScroll 18s linear infinite; }
+    .ticker-content { font-size: 1.25rem; font-weight: 700; color: #fff3d1; padding-left: 40px; }
+    .ticker-dot { color: #00f0ff; margin: 0 24px; }
+    @keyframes tickerScroll { 0% { transform: translateX(0%); } 100% { transform: translateX(-50%); } }
   </style>
 </head>
 <body>
 
-  <!-- Overlay Aktifkan Audio TV/Browser -->
-  <div id="audioGate" role="button" tabindex="0">
-    <button class="gate-btn" type="button">MULAI DISPLAY VVIP</button>
-    <div class="gate-note">Klik / tekan tombol remote sekali untuk mengaktifkan audio narasi</div>
-  </div>
-
-  <!-- Latar Partikel Emas Halus -->
   <canvas id="particles"></canvas>
-
-  <!-- Garis LED RGB 4 Sisi -->
   <div class="led-border led-top"></div>
   <div class="led-border led-bottom"></div>
   <div class="led-border led-left"></div>
@@ -520,18 +93,18 @@
 
   <div class="stage">
 
-    <!-- Slide 1 (DEPAN: JAM, HARI, TANGGAL - JEDA 2 MENIT - HENING) -->
-    <div class="slide" data-duration="120000" data-sound="none">
+    <!-- SLIDE 1: HENING -->
+    <div class="slide" data-duration="120000" data-audio="">
       <div class="clock-time" id="liveTime">00:00:00</div>
       <div class="clock-date" id="liveDate">Memuat tanggal...</div>
     </div>
 
-    <!-- Slide 2 -->
-    <div class="slide" data-duration="9500" data-sound="audio">
+    <!-- SLIDE 2: "Selamat datang siswa-siswi Smangi dan Spensangi, semoga study tour kali ini seru, aman, dan penuh kenangan." -->
+    <div class="slide" data-duration="9500" data-audio="">
       <div class="school-logo-row stagger d1">
         <img src="https://i.ibb.co.com/VWzxX0Sw/28119031-Whats-App-Image-2024-05-27-at-1-33-54-PM-removebg-preview-1-600x756.png" alt="Logo Smangi" class="school-logo" />
-        <img src="https://i.ibb.co.com/KjH9gMN4/images-1.jpg" alt="Logo Tengah" class="school-logo" />
-        <img src="https://i.ibb.co.com/B5yJDpY2/images.jpg" alt="Logo Spensangi" class="school-logo" />
+        <img src="https://i.ibb.co.com/ZR1r7KNh/Gemini-Generated-Image-a7558b7dd593fec0.png" alt="Logo Daerah" class="school-logo" />
+        <img src="https://i.ibb.co.com/4w1GptD8/Code-Generated-Image.png" alt="Logo Spensangi" class="school-logo" />
       </div>
       <div class="title-gold stagger d2">Welcome Smangi &amp; Spensangi Students</div>
       <div class="school-tags stagger d3">
@@ -540,78 +113,57 @@
       </div>
     </div>
 
-    <!-- Slide 3 -->
-    <div class="slide" data-duration="7000" data-sound="audio">
+    <!-- SLIDE 3: "Armada kita kali ini adalah bus dari Traveller Robotica Jakarta." -->
+    <div class="slide" data-duration="7000" data-audio="">
       <div class="title-gold">Bus From Traveller Robotica Jakarta</div>
     </div>
 
-    <!-- Slide 4 -->
-    <div class="slide" data-duration="8000" data-sound="audio">
+    <!-- SLIDE 4: "Program study on tour dengan rute Lebakwangi, Denpasar, hingga Kota Batu." -->
+    <div class="slide" data-duration="8000" data-audio="">
       <div class="title-gold stagger d1">Study on tour</div>
-      <div class="subtitle stagger d2">
-        Lebakwangi <span class="route-arrow">→</span> Denpasar <span class="route-arrow">→</span> Kota Batu
-      </div>
+      <div class="subtitle stagger d2">Lebakwangi <span class="route-arrow">→</span> Denpasar <span class="route-arrow">→</span> Kota Batu</div>
     </div>
 
-    <!-- Slide 5 -->
-    <div class="slide" data-duration="12000" data-sound="audio">
-      <div class="route-text">
-        SMA NEGERI 1 LEBAKWANGI <span class="route-arrow">→</span> TAMAN BUDAYA PROVINSI BALI WERDHI BUDAYA ART CENTRE <span class="route-arrow">→</span> JATIM PARK 1 &amp; JATIM PARK 2
-      </div>
+    <!-- SLIDE 5: "Perjalanan dari SMA Negeri 1 Lebakwangi menuju Taman Budaya Provinsi Bali Werdhi Budaya Art Centre, lalu ke Jatim Park 1 dan Jatim Park 2." -->
+    <div class="slide" data-duration="12000" data-audio="">
+      <div class="route-text">SMA NEGERI 1 LEBAKWANGI <span class="route-arrow">→</span> TAMAN BUDAYA PROVINSI BALI WERDHI BUDAYA ART CENTRE <span class="route-arrow">→</span> JATIM PARK 1 &amp; JATIM PARK 2</div>
     </div>
 
-    <!-- Slide 6 -->
-    <div class="slide" data-duration="5000" data-sound="audio">
+    <!-- SLIDE 6: "Tipe bus yang kita gunakan." -->
+    <div class="slide" data-duration="5000" data-audio="">
       <div class="title-gold">Type bus</div>
     </div>
 
-    <!-- Slide 7 -->
-    <div class="slide" data-duration="6000" data-sound="audio">
+    <!-- SLIDE 7: "Big Bus VVIP Jetbus." -->
+    <div class="slide" data-duration="6000" data-audio="">
       <div class="title-gold">Big Bus VVIP (Jetbus)</div>
     </div>
 
-    <!-- Slide 8 -->
-    <div class="slide" data-duration="7000" data-sound="audio">
-      <div class="title-gold stagger d1" style="font-size: clamp(2.2rem, 4.8vw, 4.2rem);">Seating Configuration:</div>
-      <div class="subtitle stagger d2" style="color: #00f0ff; text-shadow: 0 0 22px rgba(0,240,255,0.5);">
-        2-2 wider aisle space
-      </div>
+    <!-- SLIDE 8: "Konfigurasi kursi 2-2 dengan lorong yang lebih luas." -->
+    <div class="slide" data-duration="7000" data-audio="">
+      <div class="title-gold stagger d1">Seating Configuration:</div>
+      <div class="subtitle stagger d2" style="color:#00f0ff;">2-2 wider aisle space</div>
     </div>
 
-    <!-- Slide 9 -->
-    <div class="slide" data-duration="28000" data-sound="audio">
+    <!-- SLIDE 9: "Fasilitas kabin lengkap mulai dari AC, kursi rebahan, sabuk pengaman, port USB, Type-C, dan Lightning, hiburan TV dengan YouTube, Netflix, Vidio, iQIYI, Viu, WeTV, Rakuten Viki, Plex, Viddsee, serta Windows 11 versi 26H1, WiFi Asus ZenWiFi BQ16 WiFi 7 320 megahertz Multi-Link Operation, audio Focal K2 EVO, hingga bagasi bawah dan atas." -->
+    <div class="slide" data-duration="28000" data-audio="">
       <div class="spec-list">
-        <div class="spec-item stagger d1">
-          <span class="spec-label">Comfort:</span> AC, Reclining seats, seat belts, USB ports/Type-C ports and Lightning ports
-        </div>
-        <div class="spec-item stagger d2">
-          <span class="spec-label">TV:</span> YouTube, Netflix, Vidio, iQIYI, Viu, WeTV, Rakuten Viki, Plex, Viddsee, Windows 11 version 26H1
-        </div>
-        <div class="spec-item stagger d3">
-          <span class="spec-label">WiFi:</span> Asus ZenWiFi BQ16 &nbsp;|&nbsp; <span class="spec-label">Type WiFi:</span> WiFi 7 (802.11be), super wide channel (320MHz), Multi-Link Operation
-        </div>
-        <div class="spec-item stagger d4">
-          <span class="spec-label">Audio:</span> Focal K2 EVO, as well as underfloor and overhead luggage compartment
-        </div>
+        <div class="spec-item stagger d1"><span class="spec-label">Comfort:</span> AC, Reclining seats, seat belts, USB ports/Type-C ports and Lightning ports</div>
+        <div class="spec-item stagger d2"><span class="spec-label">TV:</span> YouTube, Netflix, Vidio, iQIYI, Viu, WeTV, Rakuten Viki, Plex, Viddsee, Windows 11 version 26H1</div>
+        <div class="spec-item stagger d3"><span class="spec-label">WiFi:</span> Asus ZenWiFi BQ16 | <span class="spec-label">Type WiFi:</span> WiFi 7 (802.11be), super wide channel (320MHz), Multi-Link Operation</div>
+        <div class="spec-item stagger d4"><span class="spec-label">Audio:</span> Focal K2 EVO, as well as underfloor and overhead luggage compartment</div>
       </div>
     </div>
 
-    <!-- Slide 10 -->
-    <div class="slide" data-duration="12000" data-sound="audio">
-      <div class="title-gold stagger d1" style="font-size: clamp(2.4rem, 5vw, 4.5rem); margin-bottom: 24px;">Safety</div>
-      <div class="subtitle stagger d2" style="font-size: clamp(1.35rem, 2.8vw, 2.5rem);">
-        Fire extinguishers, emergency windows, hammers, emergency exits and CCTV
-        <span style="color:#ff4d5e; text-shadow: 0 0 18px rgba(255,77,94,0.6);">(Only Cimoy can access)</span>
-      </div>
+    <!-- SLIDE 10: "Keamanan dilengkapi APAR, kaca darurat, palu pemecah kaca, pintu darurat, dan CCTV yang aksesnya khusus hanya untuk Cimoy." -->
+    <div class="slide" data-duration="12000" data-audio="">
+      <div class="title-gold stagger d1">Safety</div>
+      <div class="subtitle stagger d2">Fire extinguishers, emergency windows, hammers, emergency exits and CCTV <span style="color:#ff4d5e;">(Only Cimoy can access)</span></div>
     </div>
 
-    <!-- Slide 11 (Teks Programming di atas, Logo di bawah, tanpa teks Moxxyy) -->
-    <div class="slide" data-duration="10000" data-sound="finale">
+    <!-- SLIDE 11: "Sistem tampilan kabin ini diprogram oleh Moxxyy, selamat menikmati perjalanan." -->
+    <div class="slide" data-duration="10000" data-audio="">
       <div class="smoke-container">
-        <div class="smoke-puff p1"></div>
-        <div class="smoke-puff p2"></div>
-        <div class="smoke-puff p3"></div>
-        <div class="smoke-puff p4"></div>
         <div class="moxxyy-sub">Programming</div>
         <div class="logo-row">
           <img src="https://i.ibb.co.com/9kKbskNb/Gemini-Generated-Image-4b2b147b95e3dd86.png" alt="Logo Tambahan" class="user-logo left-logo" />
@@ -622,208 +174,81 @@
 
   </div>
 
-  <!-- Grafik Ticker / Running Text -->
   <div class="ticker-wrap">
     <div class="ticker-badge">INFO</div>
     <div class="ticker-track">
-      <div class="ticker-content">
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-      </div>
-      <div class="ticker-content">
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-        Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span>
-      </div>
+      <div class="ticker-content">Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span> Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span></div>
+      <div class="ticker-content">Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span> Silahkan duduk sesuai nomor absen dikursi <span class="ticker-dot">✦</span></div>
     </div>
   </div>
 
   <script>
-    // ================= PARTIKEL LATAR EMAS =================
     const canvas = document.getElementById('particles');
     const ctx = canvas.getContext('2d');
-    const particles = [];
-
-    function resizeCanvas() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-
-    for (let i = 0; i < 45; i++) {
-      particles.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        r: Math.random() * 2.2 + 0.5,
-        dx: (Math.random() - 0.5) * 0.35,
-        dy: -Math.random() * 0.45 - 0.15,
-        alpha: Math.random() * 0.45 + 0.15
-      });
-    }
-
-    function animateParticles() {
+    const particles = Array.from({ length: 45 }, () => ({
+      x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+      r: Math.random() * 2.2 + 0.5, dx: (Math.random() - 0.5) * 0.35, dy: -Math.random() * 0.45 - 0.15,
+      alpha: Math.random() * 0.45 + 0.15
+    }));
+    const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+    resize(); window.addEventListener('resize', resize);
+    (function draw() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const p of particles) {
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(229, 193, 88, ${p.alpha})`;
-        ctx.fill();
-        p.x += p.dx;
-        p.y += p.dy;
-        if (p.y < -10) {
-          p.y = canvas.height + 10;
-          p.x = Math.random() * canvas.width;
-        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(229, 193, 88, ${p.alpha})`; ctx.fill();
+        p.x += p.dx; p.y += p.dy;
+        if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
         if (p.x < -10) p.x = canvas.width + 10;
         if (p.x > canvas.width + 10) p.x = -10;
       }
-      requestAnimationFrame(animateParticles);
-    }
-    animateParticles();
+      requestAnimationFrame(draw);
+    })();
 
-    // ================= JAM & TANGGAL REALTIME =================
-    function updateClock() {
+    const updateClock = () => {
       const now = new Date();
-      const timeStr = now.toLocaleTimeString('id-ID', {
-        hour: '2-digit',
-        minute: '2-digit',
-        second: '2-digit',
-        hour12: false
-      }).replace(/\./g, ':');
-
-      const dateStr = now.toLocaleDateString('id-ID', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
-      });
-
-      document.getElementById('liveTime').textContent = timeStr;
-      document.getElementById('liveDate').textContent = dateStr;
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-
-    // ================= MAPPING AUDIO .WAV YANG DIKIRIM =================
-    // Letakkan semua file .wav di folder yang sama dengan HTML ini.
-    const SLIDE_AUDIO = {
-      1: 'slide_02.wav',
-      2: 'slide_03.wav',
-      3: 'slide_04.wav',
-      4: 'slide_05.wav',
-      5: 'slide_06.wav',
-      6: 'slide_07.wav',
-      7: 'slide_08.wav',
-      8: 'slide_09.wav',
-      9: 'slide_10.wav',
-      10: 'slide_11_moksi.wav',
+      document.getElementById('liveTime').textContent = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false }).replace(/\./g, ':');
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     };
+    updateClock(); setInterval(updateClock, 1000);
 
-    let audioCtx = null;
-    let activeAudio = null;
-    let audioUnlocked = false;
-    let slideToken = 0;
+    const slides = document.querySelectorAll('.slide');
+    let currentIndex = 0, exitTimer = null, nextTimer = null, slideToken = 0, currentAudio = null;
 
-    function ensureAudioCtx() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (Ctx) audioCtx = new Ctx();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
+    function stopAudio() {
+      if (!currentAudio) return;
+      currentAudio.pause();
+      currentAudio.removeAttribute('src');
+      currentAudio.load();
+      currentAudio = null;
     }
 
-    function playChimeFallback(isFinale) {
-      if (!audioUnlocked) return;
-      ensureAudioCtx();
-      if (!audioCtx) return;
-
-      const notes = isFinale
-        ? [523.25, 659.25, 783.99, 1046.5]
-        : [587.33, 880.0];
-
-      notes.forEach((freq, idx) => {
-        const t = audioCtx.currentTime + idx * 0.14;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.exponentialRampToValueAtTime(0.055, t + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.9);
+    function playAudioFromSlide(slideEl, token) {
+      stopAudio();
+      const src = (slideEl.getAttribute('data-audio') || '').trim();
+      if (!src) return;
+      const audio = new Audio(src);
+      currentAudio = audio;
+      audio.play().catch(() => {
+        if (token === slideToken) console.warn('Audio gagal diputar:', src);
       });
     }
-
-    function stopCurrentAudio() {
-      if (activeAudio) {
-        activeAudio.onended = null;
-        activeAudio.onerror = null;
-        activeAudio.pause();
-        activeAudio.currentTime = 0;
-        activeAudio = null;
-      }
-    }
-
-    function playSlideAudio(index, slideEl, token) {
-      stopCurrentAudio();
-      const mode = slideEl.getAttribute('data-sound') || 'audio';
-      if (mode === 'none') return;
-
-      const src = SLIDE_AUDIO[index];
-      if (!src) {
-        playChimeFallback(mode === 'finale');
-        return;
-      }
-
-      const el = new Audio(src);
-      el.preload = 'auto';
-      activeAudio = el;
-
-      el.onerror = () => {
-        if (token !== slideToken) return;
-        playChimeFallback(mode === 'finale');
-      };
-
-      if (audioUnlocked) {
-        el.play().catch(() => {
-          if (token === slideToken) playChimeFallback(mode === 'finale');
-        });
-      }
-    }
-
-    // ================= LOOP SLIDE OTOMATIS =================
-    const slides = document.querySelectorAll('.slide');
-    let currentIndex = 0;
-    let exitTimer = null;
-    let nextTimer = null;
 
     function showSlide(index) {
-      clearTimeout(exitTimer);
-      clearTimeout(nextTimer);
-      slideToken += 1;
-      const token = slideToken;
-
+      clearTimeout(exitTimer); clearTimeout(nextTimer);
+      const token = ++slideToken;
       slides.forEach((s, i) => {
         s.classList.remove('active', 'exit');
         if (i === index) s.classList.add('active');
       });
 
-      playSlideAudio(index, slides[index], token);
+      playAudioFromSlide(slides[index], token);
 
       const duration = parseInt(slides[index].getAttribute('data-duration'), 10) || 6000;
-
       exitTimer = setTimeout(() => {
         if (token !== slideToken) return;
         slides[index].classList.remove('active');
         slides[index].classList.add('exit');
-
         nextTimer = setTimeout(() => {
           if (token !== slideToken) return;
           currentIndex = (index + 1) % slides.length;
@@ -831,25 +256,6 @@
         }, 1150);
       }, duration);
     }
-
-    // ================= UNLOCK AUDIO ON START =================
-    const gate = document.getElementById('audioGate');
-    function unlockAndStart() {
-      if (audioUnlocked) return;
-      audioUnlocked = true;
-      ensureAudioCtx();
-      gate.classList.add('hidden');
-      setTimeout(() => gate.remove(), 550);
-      playSlideAudio(currentIndex, slides[currentIndex], slideToken);
-    }
-
-    gate.addEventListener('click', unlockAndStart);
-    gate.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        unlockAndStart();
-      }
-    });
 
     showSlide(currentIndex);
   </script>
